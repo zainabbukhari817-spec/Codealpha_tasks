@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeAlpha Chatbot</title>
+</head>
+<body>
+    <h2>CodeAlpha Chatbot</h2>
+    <input type="text" id="userInput" placeholder="Type your message">
+    <button onclick="sendMessage()">Send</button>
+    <p id="botReply"></p>
+
+    <script>
+        function sendMessage() {
+            let msg = document.getElementById("userInput").value;
+            fetch("/get", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message: msg})
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("botReply").innerText = data.reply;
+            });
+        }
+    </script>
+</body>
+</html>
